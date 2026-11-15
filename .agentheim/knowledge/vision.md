@@ -62,8 +62,10 @@ accounts on my Mac.
     card). Moves the balance; not income. In MoneyMoney terms, a transfer into the cash account.
   - **Correction:** an adjustment so the app's balance matches the physical wallet, in either
     direction. Moves the balance; not spending or income.
-  - **Exchange** *(nice-to-have)*: cash swapped for cash in another currency; one transaction that
-    leaves one account and enters another, at the rate actually received.
+  - **Exchange:** cash swapped for cash in another currency, recorded as two linked transactions:
+    money out of one account and money in to another, each in its own account's currency. Both
+    amounts actually handed over and received are stored. The rate is only derived for display,
+    never used to convert. Moves both balances; not spending or income.
   *The current code knows only `expense` and `income`; top-ups and corrections are logged as
   income today.*
 - **Balance:** the sum of all transactions in an account. Should match the physical cash.
@@ -78,5 +80,5 @@ accounts on my Mac.
 - ~~How should top-ups and corrections appear in the CSV export, so MoneyMoney treats a top-up as a transfer and not as income? (open since 2026-11-04)~~ — resolved 2026-11-04 by cash-ledger-s2v1q (ADR-0006): top-ups export like income, corrections signed under their own configurable category; old records are not migrated.
 - ~~How do existing records, where top-ups and corrections were logged as income, move to the new transaction kinds on an install with real data and no schema migration? (open since 2026-11-04)~~ — resolved 2026-11-04 by cash-ledger-s2v1q (ADR-0006): top-ups export like income, corrections signed under their own configurable category; old records are not migrated.
 - ~~What period does the burn rate cover by default (this month, last 30 days, since the last top-up)? (open since 2026-11-04)~~ — resolved 2026-11-05: this month (daily average plus "lasts ~N days"), with a Last 7 days switch; see cash-ledger-bktw5.
-- Exchange (cash for cash): when, and how is the received rate recorded? (open since 2026-11-04)
+- ~~Exchange (cash for cash): when, and how is the received rate recorded? (open since 2026-11-04)~~ — resolved 2026-11-15: two linked transactions, both amounts entered, the rate derived for display only, no fee field, outside statistics, its own drawer entry; see cash-ledger-d55k2.
 - ~~Overlap with OpenSpec: the repo also carries `openspec/` for spec-driven changes; which one is the source of truth for planning? (open since 2026-11-04)~~ — resolved 2026-11-05: Agentheim is the single source of truth for planning; the unused `openspec/` scaffolding and its skills/commands were removed.

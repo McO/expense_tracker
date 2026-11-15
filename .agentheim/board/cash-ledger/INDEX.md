@@ -11,13 +11,14 @@ Catalog of this bounded context's tasks by status.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 0
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 16
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **cash-ledger-d55k2** — Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics (feature) — `todo/cash-ledger-d55k2-record-cash-exchange.md`
 <!-- todo-list:end -->
 
 ### Doing

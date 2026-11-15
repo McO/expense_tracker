@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-11-15 19:42 -- Modeling / Captured: cash-ledger-d55k2 - Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics
+
+**Type:** Modeling / Capture
+**BC:** cash-ledger
+**Filed to:** todo
+**Summary:** Exchange = two linked transactions (exchangeId) in a new built-in Exchange ledger category outside statistics; both amounts entered, rate shown only; own drawer form; edit/delete as a pair. Resolves the vision Exchange question.
+
+---
+
 ## 2026-11-15 19:28 -- Task verified and completed: infrastructure-acmpv - tool/release.sh also uploads each signed APK to Firebase App Distribution, so the owner installs and updates through App Tester
 
 **Type:** Work / Task completion
