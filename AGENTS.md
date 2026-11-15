@@ -31,6 +31,7 @@ lib/
 │   ├── csv_file_saver.dart            # `CsvFileSaver` seam + default file_picker-backed system save dialog (export)
 │   ├── app_version_lookup.dart        # `AppVersionLookup` seam + default package_info_plus-backed installed-version lookup (drawer footer)
 │   ├── csv_file_picker.dart           # `CsvFilePicker` seam + default file_picker-backed picker
+│   ├── exchange.dart                  # Pure exchange helpers: build the two linked sides, implied rate (display only), summary text
 │   ├── cash_statistics.dart           # Pure quick-glance statistics for one account
 │   ├── amount_format.dart             # Pure amount parse/format/display (grouping, percent) by phone locale + currency decimals; `LocaleLookup` seam (default: device locale)
 │   ├── ledger_totals.dart             # Pure aggregation: account balance and income/expense totals
@@ -40,6 +41,8 @@ lib/
 │   └── theme_service.dart             # Theme mode preference (light/dark/system)
 ├── screens/
 │   ├── home_screen.dart               # Dashboard: account selector, totals, category breakdown, recents; also drives CSV export (account + date-range pickers, then saves through the system save dialog via the `CsvFileSaver` seam)
+│   ├── exchange_screen.dart           # Exchange form: both amounts, read-only implied rate; creates or edits the two linked transactions
+│   ├── transaction_editor.dart        # `openTransactionEditor`: Exchange form for a side with a partner, ordinary edit form otherwise
 │   ├── add_transaction_screen.dart    # Add transaction form
 │   ├── edit_transaction_screen.dart   # Edit transaction form (pre-populated)
 │   ├── transactions_list_screen.dart  # Full list with search & category filter
@@ -97,6 +100,7 @@ All data is stored in **SharedPreferences as JSON strings**. No SQLite, Hive, or
 | `categories` | `List<String>` | JSON-encoded `Category` objects |
 | `categories_defaults_initialized_v2` | `bool` | Migration flag to seed defaults once |
 | `categories_ledger_ensured_v1` | `bool` | Flag: the built-in Top-up and Correction categories have been added (non-destructively, also on existing installs) |
+| `categories_ledger_ensured_v2` | `bool` | Flag: the built-in Exchange category has been added (non-destructively; the ledger step runs until both flags are set) |
 | `custom_currencies` | `List<String>` | JSON-encoded custom `Currency` objects (including `decimalPlaces`) |
 | `theme_mode` | `int` | Index of `AppThemeMode` enum |
 
@@ -112,11 +116,12 @@ All data is stored in **SharedPreferences as JSON strings**. No SQLite, Hive, or
 
 ### Transaction
 
-Fields: `id`, `title`, `amount` (double), `currency` (Currency), `category` (Category), `date`, `description`, `type` (TransactionType), `accountId`.
+Fields: `id`, `title`, `amount` (double), `currency` (Currency), `category` (Category), `date`, `description`, `type` (TransactionType), `accountId`, optional `exchangeId`.
 
 A transaction is a **signed amount plus a category** (ADR-0007):
 - **Direction:** the UI's sign toggle (`−` = money out, `+` = money in). It is stored as a positive `amount` plus `type` (`expense` = out, `income` = in). Use `signedAmount` and `increasesBalance` rather than re-deriving the sign.
 - **Kind:** the category decides it. Spending and income use ordinary categories. Top-ups and corrections use the built-in Top-up and Correction categories, which move the balance but stay out of statistics (`Category.countsInStatistics`).
+- **Exchange (ADR-0013):** a cash exchange is two linked transactions in the built-in Exchange category (💱, `countsInStatistics: false`): money out in the *from* account (amount given) and money in in the *to* account (amount received), both carrying the same `exchangeId`. Only both amounts are stored; the implied rate (`formatImpliedRate`) is display only, never a conversion. Entered via the drawer's **Exchange** form (`ExchangeScreen`): from ≠ to, different currencies, both amounts > 0. Editing either side opens that form for both; deleting either side (`TransactionService.deleteTransaction`) deletes both after a confirm that says so. A side without a partner is an ordinary Exchange-category transaction. CSV export is unchanged (each account exports its own side); import does not restore the link.
 - **Correction:** `Transaction.correction(difference: …)` builds one from the signed difference between counted cash and the recorded balance.
 - **Currency:** a transaction's currency is always its account's. `TransactionService` applies it on load, and CSV import rejects a currency mismatch. Never let a transaction carry a currency different from its account's.
 - **Category fallback:** loading falls back to the "other" category if a stored category ID is not found in the current category list.
@@ -133,7 +138,7 @@ Plain Dart class (not an enum). 15 predefined static constants. Users can add cu
 
 Has a hex color string (e.g. `#FF6366F1`), an emoji icon, `isDefault` bool, optional `exportName` for CSV export (`effectiveExportName` falls back to the name), and `countsInStatistics` (default `true`).
 - **Defaults:** seeded on first launch via the `categories_defaults_initialized_v2` flag.
-- **Ledger categories:** `Category.topUp` (🏧) and `Category.correction` (⚖️) are built in, with `countsInStatistics: false`. They count in the account balance but never in spending, income or the statistics. `CategoryService` adds them once via `categories_ledger_ensured_v1`, without touching existing categories.
+- **Ledger categories:** `Category.topUp` (🏧), `Category.correction` (⚖️) and `Category.exchange` (💱) are built in, with `countsInStatistics: false`. They count in the account balance but never in spending, income or the statistics. `CategoryService` adds them via `categories_ledger_ensured_v1` (Top-up, Correction) and `_v2` (Exchange), without touching existing categories.
 
 ### Account
 

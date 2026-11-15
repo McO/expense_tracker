@@ -6,6 +6,7 @@ class CategoryService {
   static const String _categoriesKey = 'categories';
   static const String _defaultsInitializedKey = 'categories_defaults_initialized_v2';
   static const String _ledgerCategoriesKey = 'categories_ledger_ensured_v1';
+  static const String _ledgerCategoriesKeyV2 = 'categories_ledger_ensured_v2';
 
   Future<List<Category>> getCategories() async {
     final prefs = await SharedPreferences.getInstance();
@@ -16,7 +17,8 @@ class CategoryService {
       await _initializeDefaultCategories();
     }
     
-    if (!(prefs.getBool(_ledgerCategoriesKey) ?? false)) {
+    if (!(prefs.getBool(_ledgerCategoriesKey) ?? false) ||
+        !(prefs.getBool(_ledgerCategoriesKeyV2) ?? false)) {
       await _ensureLedgerCategories();
     }
 
@@ -35,7 +37,7 @@ class CategoryService {
     await prefs.setBool(_defaultsInitializedKey, true);
   }
 
-  /// Idempotent: inserts the built-in Top-up/Correction categories only if
+  /// Idempotent: inserts the built-in Top-up/Correction/Exchange categories only if
   /// missing by id; never touches existing categories (ADR-0004, ADR-0007).
   Future<void> _ensureLedgerCategories() async {
     final prefs = await SharedPreferences.getInstance();
@@ -46,6 +48,7 @@ class CategoryService {
     }
     await _saveCategories(existing);
     await prefs.setBool(_ledgerCategoriesKey, true);
+    await prefs.setBool(_ledgerCategoriesKeyV2, true);
   }
 
   Future<void> _saveCategories(List<Category> categories) async {

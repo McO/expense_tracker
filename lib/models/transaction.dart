@@ -15,6 +15,9 @@ class Transaction {
   final TransactionType type;
   final String accountId;
 
+  /// Links the two sides of a cash exchange; null for a normal transaction.
+  final String? exchangeId;
+
   Transaction({
     required this.id,
     required this.title,
@@ -25,6 +28,7 @@ class Transaction {
     this.description = '',
     this.type = TransactionType.expense, // Default to expense for backward compatibility
     required this.accountId,
+    this.exchangeId,
   });
 
   // Helper getters
@@ -32,6 +36,7 @@ class Transaction {
   bool get isIncome => type == TransactionType.income;
   bool get isTopUp => category.id == Category.topUpId;
   bool get isCorrection => category.id == Category.correctionId;
+  bool get isExchange => category.id == Category.exchangeId;
 
   /// Decided by the transaction's category flag (ADR-0007).
   bool get countsInStatistics => category.countsInStatistics;
@@ -83,6 +88,7 @@ class Transaction {
       'description': description,
       'type': type.code,
       'accountId': accountId,
+      if (exchangeId != null) 'exchangeId': exchangeId,
     };
   }
 
@@ -127,6 +133,7 @@ class Transaction {
       description: json['description'] ?? '',
       type: TransactionTypeExtension.fromCode(json['type'] ?? 'expense'), // Default to expense for backward compatibility
       accountId: json['accountId'] ?? defaultAccountId ?? '', // Use provided accountId or default
+      exchangeId: json['exchangeId'] as String?,
     );
   }
 
@@ -140,6 +147,7 @@ class Transaction {
     String? description,
     TransactionType? type,
     String? accountId,
+    String? exchangeId,
   }) {
     return Transaction(
       id: id ?? this.id,
@@ -151,6 +159,7 @@ class Transaction {
       description: description ?? this.description,
       type: type ?? this.type,
       accountId: accountId ?? this.accountId,
+      exchangeId: exchangeId ?? this.exchangeId,
     );
   }
 

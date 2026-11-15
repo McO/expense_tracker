@@ -5,6 +5,30 @@ Newest entries on top.
 
 ---
 
+## 2026-11-15 20:05 -- Task verified and completed: cash-ledger-d55k2 - Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics
+
+**Type:** Work / Task completion
+**Task:** cash-ledger-d55k2 - Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics
+**Summary:** record a cash exchange as two linked Exchange-category transactions from a new drawer form; both amounts stored, rate shown only, outside statistics; edit/delete as a pair; ADR-0013
+**Duration:** 28m
+**Verification:** PASS (iteration 2)
+**Files changed:** 15
+**Tests added:** 10
+**ADRs written:** ADR-0013
+
+---
+
+## 2026-11-15 20:00 -- Verification failed: cash-ledger-d55k2 - Record a cash exchange as two linked transactions
+
+**Type:** Work / Verification failure
+**Task:** cash-ledger-d55k2
+**Iteration:** 1 of 3
+**Reasons:** edit test does not assert the received pre-fill or that the partner transaction is rewritten
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-11-15 19:42 -- Batch started: [cash-ledger-d55k2]
 
 **Type:** Work / Batch start

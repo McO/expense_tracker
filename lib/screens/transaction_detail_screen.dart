@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../widgets/transaction_style.dart';
 import 'package:intl/intl.dart';
 import '../models/transaction.dart';
-import 'edit_transaction_screen.dart';
+import 'transaction_editor.dart';
+import '../services/exchange.dart';
+import '../services/transaction_service.dart';
 
 class TransactionDetailScreen extends StatelessWidget {
   final Transaction transaction;
@@ -16,17 +18,34 @@ class TransactionDetailScreen extends StatelessWidget {
   });
 
   Future<void> _navigateToEdit(BuildContext context) async {
-    final result = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => EditTransactionScreen(transaction: transaction, localeLookup: localeLookup),
-      ),
-    );
+    final result = await openTransactionEditor(context, transaction, localeLookup);
 
     if (result == true && context.mounted) {
       // Navigate back to previous screen after successful edit
       Navigator.pop(context, true);
     }
+  }
+
+  Widget _exchangeSummary() {
+    return FutureBuilder<Transaction?>(
+      future: TransactionService().getExchangePartner(transaction),
+      builder: (context, snapshot) {
+        final partner = snapshot.data;
+        if (partner == null) return const SizedBox.shrink();
+        final source = transaction.isExpense ? transaction : partner;
+        final target = transaction.isExpense ? partner : transaction;
+        return Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Card(
+            child: ListTile(
+              key: const Key('exchange-summary'),
+              leading: const Icon(Icons.currency_exchange),
+              title: Text(exchangeSummary(source, target, localeLookup())),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   Color get _transactionTypeColor {
@@ -120,6 +139,7 @@ class TransactionDetailScreen extends StatelessWidget {
                 ),
               ),
             ),
+            if (transaction.exchangeId != null) _exchangeSummary(),
             const SizedBox(height: 24),
 
             // Title Section

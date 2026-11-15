@@ -14,6 +14,7 @@ class Category {
 
   static const String topUpId = 'topup';
   static const String correctionId = 'correction';
+  static const String exchangeId = 'exchange';
 
   const Category({
     required this.id,
@@ -109,7 +110,17 @@ class Category {
     countsInStatistics: false,
   );
 
-  static List<Category> get ledgerCategories => [topUp, correction];
+  /// Both sides of a cash exchange (ADR-0013); moves balances, not statistics.
+  static const Category exchange = Category(
+    id: exchangeId,
+    name: 'Exchange',
+    icon: '💱',
+    color: 'FF795548',
+    isDefault: true,
+    countsInStatistics: false,
+  );
+
+  static List<Category> get ledgerCategories => [topUp, correction, exchange];
 
   // Default categories (universal - can be used for both expenses and income)
   static List<Category> get defaultCategories => [

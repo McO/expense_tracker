@@ -10,6 +10,7 @@ Catalog of ADRs, research, and concept synthesis pages scoped to this bounded co
 ## ADRs scoped to this BC
 
 <!-- adr-local:start -->
+- **ADR-0013** — A cash exchange is two linked transactions (shared exchangeId) in the built-in Exchange category, outside statistics; both amounts stored, the rate derived for display only. — `decisions/0013-exchange-as-two-linked-transactions.md`
 - **0009** — Export saves through the system save dialog; the app holds no storage permissions (amends 0005) — 2026-11-05 — `../../decisions/0009-export-via-system-save-dialog-no-permissions.md`
 - **0008** — Persisted keys may be renamed by a guarded copy-then-delete migration (amends 0004; prose-only, unenforced) — 2026-11-05 — `../../decisions/0008-persisted-keys-may-be-renamed-by-guarded-copy-then-delete-migration.md`
 - **0007** — Movements are signed amounts with a per-category statistics flag — 2026-11-04 — `../../decisions/0007-movements-are-signed-amounts-with-a-per-category-statistics-flag.md`

@@ -1,7 +1,7 @@
 ---
 id: cash-ledger-d55k2
 title: Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics
-status: doing
+status: done
 type: feature
 context: cash-ledger
 created: 2026-11-15
@@ -9,7 +9,7 @@ completed:
 depends_on: [design-system-001, cash-ledger-yc1h3]
 blocks: []
 tags: [exchange, transaction, currency, ledger-category]
-related_adrs: [ADR-0004, ADR-0007]
+related_adrs: [ADR-0004, ADR-0007, ADR-0013]
 related_research: []
 prior_art: [cash-ledger-qjysm, cash-ledger-yc1h3, cash-ledger-ajxaq, cash-ledger-hzqaa]
 ---
@@ -88,3 +88,69 @@ Exchange is the last unbuilt transaction kind in the vision, and its open questi
 - **Not covered:** a same-currency move between two cash accounts (a "transfer"). The form rejects it; capture a separate task if it's ever needed.
 - **Vision:** the open Exchange question is resolved by this task, and the Exchange ubiquitous-language entry is updated to "two linked transactions" (done during modeling).
 - **Styleguide gate:** satisfied (design-system-001 is done).
+
+## Verifier note (iteration 1)
+
+**REASONS:**
+- The criterion "Editing either side opens the Exchange form pre-filled with both amounts; saving updates both transactions and keeps their exchangeId" is only partly covered by `test/exchange_test.dart:195`.
+  - **Pre-fill:** the test opens the target side but only checks that the *given* field reads `200,00`. It never checks that the received field is pre-filled with `6800,00`. It then types over the received field, so a broken received pre-fill would still pass.
+  - **Pair update:** the only edited value is the received amount, which belongs to the opened side (id `2`). The partner (id `1`) is checked only for its exchangeId, which it would keep even if it were never rewritten. So "saving updates both transactions" is untested.
+- All other criteria check out:
+  - 131 tests pass and analyze is clean.
+  - exchangeId round-trip and legacy JSON.
+  - The v2 flag; the category is present on fresh and existing installs.
+  - The de_DE save test, the validation tests and the statistics test.
+  - Delete removes both sides, with the confirm text.
+  - CSV export rows; no CSV test weakened.
+  - All edit and swipe-delete paths.
+  - Saving uses `roundAmount`; no rate is stored anywhere.
+  - AGENTS.md is updated.
+
+**SUGGESTED_FIX:**
+1. In the edit widget test, assert that the received field is pre-filled with `6800,00`.
+2. Change a value that also applies to the partner (e.g. the given amount or the note), and assert that the transaction with id `1` was actually rewritten (its amount or description).
+3. Optional:
+   - (a) `deleteConfirmText` says "the other side will be deleted too" even when the partner is missing; it should check that a partner exists.
+   - (b) Extend README_DELTA with replace ops: the BC README's Transaction bullet still calls Exchange a "nice-to-have", its Category bullet names only the v1 flag, and Key commands has no "Record exchange".
+
+**ITERATION_HINT:** likely-fixable
+
+## Outcome
+
+A cash exchange is recorded as two linked transactions (ADR-0013).
+
+**Model**
+- **`Category.exchange` (💱):** `countsInStatistics: false`; part of `ledgerCategories`. It is added non-destructively under the new flag `categories_ledger_ensured_v2` (v1 untouched).
+- **`Transaction.exchangeId`:** optional, written only when set; `copyWith` and `isExchange` support it. Legacy JSON loads with it as null.
+
+**Logic**
+- `lib/services/exchange.dart` holds pure helpers: `buildExchange`, `impliedRate`, `formatRate`, `formatImpliedRate` (e.g. `1 € = 34,00 ₺`) and `exchangeSummary`.
+- `TransactionService`:
+  - `saveExchange` and `updateExchange`, each a single write that replaces both sides;
+  - `getExchangePartner`;
+  - `deleteTransaction` also removes the partner.
+- Amounts are rounded with `roundAmount`. No rate is stored.
+
+**UI**
+- `lib/screens/exchange_screen.dart`, opened from the new drawer entry "Exchange":
+  - From and To account, an `AmountField` per side, a read-only rate, date and note;
+  - validation: the accounts must differ and have different currencies, and both amounts must be above 0.
+- `lib/screens/transaction_editor.dart` routes edits of a paired side to the Exchange form.
+- The detail screen shows "Exchanged 200,00 € → 6.800,00 ₺ (1 € = 34,00 ₺)".
+- The list and recents delete confirms (button and swipe) mention the other side only when a partner exists.
+
+**Unchanged:** CSV export (each account exports its own side). On import, a side comes back as a plain Exchange-category transaction, without the link.
+
+**Checks**
+- 10 tests in `test/exchange_test.dart`; `test/transaction_kinds_test.dart` was adjusted for the third ledger category. All 131 tests pass and analyze is clean.
+- AGENTS.md and the cash-ledger README are updated (the Exchange, exchangeId and Exchange category terms; the Transaction and Category bullets; the Record exchange key command).
+
+**Verification**
+- Iteration 1 failed: the edit test proved neither the received-amount pre-fill nor the partner rewrite.
+- Iteration 2 added both, made the delete confirm partner-aware, and passed.
+
+**Notes**
+- List and recents rows show the Exchange category with "Not counted"; the full summary sentence appears on the detail screen only.
+- Exchange's drawer icon is the same as Currencies'. The owner may want a distinct one.
+
+**Pending:** the owner's eye-check on the emulator.

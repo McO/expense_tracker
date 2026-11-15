@@ -54,10 +54,45 @@ class TransactionService {
     }
   }
 
+  /// Deletes a transaction; when it is one side of an exchange the other
+  /// side (same `exchangeId`) goes too.
   Future<void> deleteTransaction(String transactionId) async {
     final transactions = await getTransactions();
-    transactions.removeWhere((transaction) => transaction.id == transactionId);
+    final target = transactions.where((t) => t.id == transactionId).toList();
+    final exchangeId = target.isEmpty ? null : target.first.exchangeId;
+    transactions.removeWhere((t) =>
+        t.id == transactionId ||
+        (exchangeId != null && t.exchangeId == exchangeId));
     await _saveTransactions(transactions);
+  }
+
+  /// Saves both sides of an exchange in one write.
+  Future<void> saveExchange(Transaction source, Transaction target) async {
+    final transactions = await getTransactions();
+    transactions.addAll([source, target]);
+    await _saveTransactions(transactions);
+  }
+
+  /// Replaces both sides of an exchange (matched by id) in one write.
+  Future<void> updateExchange(Transaction source, Transaction target) async {
+    final transactions = await getTransactions();
+    for (final side in [source, target]) {
+      final i = transactions.indexWhere((t) => t.id == side.id);
+      if (i != -1) transactions[i] = side;
+    }
+    await _saveTransactions(transactions);
+  }
+
+  /// The other side of an exchange, or null for a normal transaction or when
+  /// the partner is missing.
+  Future<Transaction?> getExchangePartner(Transaction transaction) async {
+    final exchangeId = transaction.exchangeId;
+    if (exchangeId == null) return null;
+    final all = await getTransactions();
+    for (final t in all) {
+      if (t.exchangeId == exchangeId && t.id != transaction.id) return t;
+    }
+    return null;
   }
 
   Future<void> _saveTransactions(List<Transaction> transactions) async {

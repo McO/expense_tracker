@@ -89,7 +89,7 @@ void main() {
     expect(c.countsInStatistics, isFalse);
     expect(t.effectiveExportName, 'Top-up');
     expect(c.effectiveExportName, 'Correction');
-    expect(cats.length, Category.defaultCategories.length + 2);
+    expect(cats.length, Category.defaultCategories.length + 3);
   });
 
   test('existing install keeps user categories; step is idempotent', () async {
@@ -104,13 +104,13 @@ void main() {
     });
     final svc = CategoryService();
     final first = await svc.getCategories();
-    expect(first.map((c) => c.id), ['food', 'mine', Category.topUpId, Category.correctionId]);
+    expect(first.map((c) => c.id), ['food', 'mine', Category.topUpId, Category.correctionId, Category.exchangeId]);
     expect(first.first.name, 'Groceries');
     final second = await svc.getCategories();
-    expect(second.length, 4);
+    expect(second.length, 5);
     // a user deleting/renaming later is not undone by re-seeding
-    await svc.updateCategory(second.last.copyWith(name: 'Cash diff'));
-    expect((await svc.getCategories()).last.name, 'Cash diff');
+    await svc.updateCategory(second[3].copyWith(name: 'Cash diff'));
+    expect((await svc.getCategories())[3].name, 'Cash diff');
   });
 
   final all = [

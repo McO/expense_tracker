@@ -9,7 +9,7 @@ import '../models/transaction_type.dart';
 import '../services/transaction_service.dart';
 import '../services/category_service.dart';
 import 'transaction_detail_screen.dart';
-import 'edit_transaction_screen.dart';
+import 'transaction_editor.dart';
 
 class TransactionsListScreen extends StatefulWidget {
   final Category? initialCategoryFilter;
@@ -126,12 +126,7 @@ class _TransactionsListScreenState extends State<TransactionsListScreen> {
   }
 
   Future<void> _editTransaction(Transaction transaction) async {
-    final result = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => EditTransactionScreen(transaction: transaction, localeLookup: widget.localeLookup),
-      ),
-    );
+    final result = await openTransactionEditor(context, transaction, widget.localeLookup);
 
     if (result == true) {
       _loadTransactions();
@@ -139,11 +134,13 @@ class _TransactionsListScreenState extends State<TransactionsListScreen> {
   }
 
   Future<void> _deleteTransaction(Transaction transaction) async {
+    final message = await deleteConfirmMessage(transaction);
+    if (!mounted) return;
     final bool? confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text('Delete Transaction'),
-        content: Text('Are you sure you want to delete "${transaction.title}"?'),
+        content: Text(message),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -407,11 +404,13 @@ class _TransactionsListScreenState extends State<TransactionsListScreen> {
         ),
       ),
       confirmDismiss: (direction) async {
+        final message = await deleteConfirmMessage(transaction);
+        if (!mounted) return false;
         return await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
             title: Text('Delete Transaction'),
-            content: Text('Are you sure you want to delete "${transaction.title}"?'),
+            content: Text(message),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),

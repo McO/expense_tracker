@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/transaction.dart';
 import '../models/transaction_type.dart';
+import '../services/transaction_service.dart';
 
 /// + green, − red (styleguide). Scheme-aware shades so both modes read well.
 Color directionColor(TransactionType type) =>
@@ -35,3 +36,12 @@ class NotCountedMarker extends StatelessWidget {
     );
   }
 }
+
+/// Delete confirmation text; says so when the other side of an exchange goes too.
+String deleteConfirmText(Transaction t, {bool hasPartner = false}) => hasPartner
+    ? 'Are you sure you want to delete "${t.title}"? The other side of this exchange will be deleted too.'
+    : 'Are you sure you want to delete "${t.title}"?';
+
+/// [deleteConfirmText] with the partner looked up (only an existing partner is mentioned).
+Future<String> deleteConfirmMessage(Transaction t) async => deleteConfirmText(t,
+    hasPartner: await TransactionService().getExchangePartner(t) != null);

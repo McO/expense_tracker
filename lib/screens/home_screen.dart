@@ -19,6 +19,7 @@ import '../widgets/recent_transactions.dart';
 import 'statistics_screen.dart';
 import '../widgets/correct_balance_dialog.dart';
 import 'add_transaction_screen.dart';
+import 'exchange_screen.dart';
 import 'transactions_list_screen.dart';
 import 'settings_screen.dart';
 import 'account_management_screen.dart';
@@ -717,6 +718,21 @@ class _HomeScreenState extends State<HomeScreen> {
                 context,
                 MaterialPageRoute(builder: (context) => const CategoryManagementScreen()),
               );
+              await _loadData();
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.currency_exchange),
+            title: const Text('Exchange'),
+            onTap: () async {
+              Navigator.pop(context);
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) =>
+                        ExchangeScreen(localeLookup: widget.localeLookup)),
+              );
+              await _loadAccounts();
               await _loadData();
             },
           ),

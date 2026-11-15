@@ -116,11 +116,13 @@ class RecentTransactions extends StatelessWidget {
                       ),
                     ),
                     confirmDismiss: (direction) async {
+                      final message = await deleteConfirmMessage(transaction);
+                      if (!context.mounted) return false;
                       return await showDialog<bool>(
                         context: context,
                         builder: (context) => AlertDialog(
                           title: const Text('Delete Transaction'),
-                          content: Text('Are you sure you want to delete "${transaction.title}"?'),
+                          content: Text(message),
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.pop(context, false),
