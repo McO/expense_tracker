@@ -1,7 +1,7 @@
 ---
 id: cash-ledger-d55k2
 title: Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics
-status: todo
+status: doing
 type: feature
 context: cash-ledger
 created: 2026-11-15

@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-15 19:42 -- Batch started: [cash-ledger-d55k2]
+
+**Type:** Work / Batch start
+**Tasks:** cash-ledger-d55k2 - Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics
+**Parallel:** no (1 worker — only ready task)
+
+---
+
 ## 2026-11-15 19:42 -- Modeling / Captured: cash-ledger-d55k2 - Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics
 
 **Type:** Modeling / Capture
