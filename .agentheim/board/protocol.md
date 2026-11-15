@@ -5,6 +5,24 @@ Newest entries on top.
 
 ---
 
+## 2026-11-15 20:06 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~2h (incl. infrastructure-acmpv and cash-ledger-d55k2, owner Firebase setup in between)
+**Completed:** 2 (first-try PASS: 0, re-dispatched: 2, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Lost-result re-dispatches:** 0
+**Lost-result escalations:** 0
+**Dispatches:** infrastructure-acmpv: 2, cash-ledger-d55k2: 2
+**Commits:** 6
+**Vision-conformance:** none — batch aligns with vision (Firebase step keeps the app permission-free; Exchange never converts)
+**Batch mix:** 50% product-facing / 50% harness (2 tasks)
+**Carry-over:** none — working tree clean
+
+---
+
 ## 2026-11-15 20:05 -- Task verified and completed: cash-ledger-d55k2 - Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics
 
 **Type:** Work / Task completion
