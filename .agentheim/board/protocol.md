@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-19 21:48 -- Modeling / Promoted: cash-ledger-y6fbc - Autocomplete the transaction title from history when entering an expense
+
+**Type:** Modeling / Promote
+**BC:** cash-ledger
+**From → To:** backlog → todo
+
+---
+
 ## 2026-12-19 21:48 -- Modeling / Refined: cash-ledger-y6fbc - Autocomplete the transaction title from history when entering an expense
 
 **Type:** Modeling / Refine

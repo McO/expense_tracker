@@ -1,7 +1,7 @@
 ---
 id: cash-ledger-y6fbc
 title: Autocomplete the transaction title from history when entering an expense
-status: backlog
+status: todo
 type: feature
 context: cash-ledger
 created: 2026-12-19
