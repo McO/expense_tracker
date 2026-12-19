@@ -28,6 +28,7 @@ lib/
 │   ├── transactions_store.dart        # Owns the `transactions` key: raw read/write plus the one-time `expenses` → `transactions` migration
 │   ├── transaction_service.dart       # CRUD + CSV building (`buildCSV`; export file is `transactions_<from>_<to>.csv`); reads/writes through `TransactionsStore`; loaded transactions take their account's currency
 │   ├── csv_import.dart                # Pure CSV import: parse own export, map rows, detect duplicates; `commitImportPreview` writes via TransactionsStore
+│   ├── demo_data.dart                 # Debug build + emulator only: seeds demo transactions into an empty app at startup
 │   ├── csv_file_saver.dart            # `CsvFileSaver` seam + default file_picker-backed system save dialog (export)
 │   ├── app_version_lookup.dart        # `AppVersionLookup` seam + default package_info_plus-backed installed-version lookup (drawer footer)
 │   ├── csv_file_picker.dart           # `CsvFilePicker` seam + default file_picker-backed picker
@@ -204,6 +205,10 @@ dart run flutter_launcher_icons
 # Regenerate native splash
 dart run flutter_native_splash:create
 ```
+
+### Demo data
+
+A debug build running in the Android emulator loads `android/app/src/debug/assets/flutter_assets/demo/demo_transactions.csv` at startup (`loadDemoDataInEmulator`, called from `main`) when no transactions are stored. The file uses the app's own export format in USD (the default account's currency), and all dates shift so the newest row is today. It sits in the debug source set, not in `pubspec.yaml`, so release APKs never contain it. To reload it, run `adb -e shell pm clear io.github.mco.expensetracker` (erases the emulator's app data) and start the app again.
 
 ---
 

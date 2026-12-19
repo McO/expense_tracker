@@ -1,0 +1,34 @@
+Date,Title,Category,Amount,Currency,Description
+2026-10-01,ATM withdrawal,Top-up,300.00,USD,Monthly cash
+2026-10-02,Farmers market,Food,-24.50,USD,"Vegetables, cheese and bread"
+2026-10-04,Bus tickets,Transportation,-12.00,USD,
+2026-10-07,Haircut,Other,-28.00,USD,Including tip
+2026-10-10,Cinema,Entertainment,-15.50,USD,
+2026-10-13,Lunch with Sam,Food,-21.80,USD,
+2026-10-17,Flea market lamp,Shopping,-35.00,USD,
+2026-10-21,Sold old bike,Other,80.00,USD,Paid in cash
+2026-10-24,Pharmacy,Health,-9.75,USD,
+2026-10-28,Street food,Food,-13.20,USD,
+2026-11-01,ATM withdrawal,Top-up,300.00,USD,Monthly cash
+2026-11-03,Bakery,Food,-8.40,USD,
+2026-11-06,Taxi home,Transportation,-26.00,USD,Late train
+2026-11-09,Used textbooks,Education,-32.00,USD,
+2026-11-12,Counted wallet,Correction,-4.35,USD,Small difference
+2026-11-15,Concert snacks,Entertainment,-18.00,USD,
+2026-11-19,Farmers market,Food,-31.60,USD,
+2026-11-22,Returned sweater,Refund,40.00,USD,
+2026-11-25,Birthday gift,Shopping,-45.00,USD,For Alex
+2026-11-28,Garden help,Freelance,60.00,USD,Cash job
+2026-12-01,ATM withdrawal,Top-up,250.00,USD,Monthly cash
+2026-12-03,Bakery,Food,-7.90,USD,
+2026-12-05,Christmas market,Entertainment,-22.50,USD,Mulled wine
+2026-12-08,Pharmacy,Health,-14.20,USD,
+2026-12-10,Parking,Transportation,-6.00,USD,
+2026-12-12,Pizza night,Food,-27.50,USD,
+2026-12-13,Wrapping paper,Shopping,-11.00,USD,
+2026-12-14,Coffee,Food,-4.80,USD,
+2026-12-15,Bus tickets,Transportation,-12.00,USD,
+2026-12-16,Lunch,Food,-16.40,USD,
+2026-12-17,Day trip train,Travel,-38.00,USD,
+2026-12-18,Museum,Entertainment,-14.00,USD,
+2026-12-19,Farmers market,Food,-23.70,USD,
