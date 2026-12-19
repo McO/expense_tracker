@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-19 21:45 -- Capture / Captured: cash-ledger-y6fbc - Autocomplete the transaction title from history when entering an expense
+
+**Type:** Capture
+**BC:** cash-ledger
+**Filed to:** backlog
+**Summary:** When entering a new expense, the title should autocomplete based on history information.
+
+---
+
 ## 2026-11-15 20:06 -- Work session ended
 
 **Type:** Work / Session end

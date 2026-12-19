@@ -10,7 +10,7 @@ Catalog of this bounded context's tasks by status.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 0
+- **Backlog:** 1
 - **Todo:** 0
 - **Doing:** 0
 - **Done:** 17
@@ -59,6 +59,7 @@ prior-art matcher additionally checks `done-archive/` when present.
 
 ### Backlog
 <!-- backlog-list:start -->
+- **cash-ledger-y6fbc** — Autocomplete the transaction title from history when entering an expense (feature) — `backlog/cash-ledger-y6fbc-autocomplete-title-from-history.md`
 <!-- backlog-list:end -->
 
 ## Pointers
