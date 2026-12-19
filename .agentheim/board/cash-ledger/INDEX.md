@@ -11,18 +11,18 @@ Catalog of this bounded context's tasks by status.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 1
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 1
 - **Done:** 17
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **cash-ledger-y6fbc** — Autocomplete the transaction title from history when entering an expense (feature) — `todo/cash-ledger-y6fbc-autocomplete-title-from-history.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **cash-ledger-y6fbc** — Autocomplete the transaction title from history when entering an expense (feature) — `doing/cash-ledger-y6fbc-autocomplete-title-from-history.md`
 <!-- doing-list:end -->
 
 ### Done (most recent first; older entries kept for prior-art search)
