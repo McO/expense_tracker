@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-19 21:48 -- Modeling / Refined: cash-ledger-y6fbc - Autocomplete the transaction title from history when entering an expense
+
+**Type:** Modeling / Refine
+**BC:** cash-ledger
+**Status after:** todo
+**Summary:** Scoped to the current account, case-insensitive any-part matching ordered by recency then frequency, choosing a suggestion fills title and last-used category (not amount), Top-up/Correction/Exchange excluded. Owner accepted the proposed defaults. Depends on design-system-001-styleguide (styleguide gate, done). Human-eye criterion: Material 3 look in light and dark.
+
+---
+
 ## 2026-12-19 21:45 -- Capture / Captured: cash-ledger-y6fbc - Autocomplete the transaction title from history when entering an expense
 
 **Type:** Capture
