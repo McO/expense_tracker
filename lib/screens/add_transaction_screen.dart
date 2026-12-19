@@ -9,6 +9,7 @@ import '../services/transaction_service.dart';
 import '../services/category_service.dart';
 import '../services/account_service.dart';
 import '../services/amount_format.dart';
+import '../services/title_suggestions.dart';
 import '../widgets/amount_field.dart';
 import '../widgets/sign_toggle.dart';
 import '../widgets/transaction_style.dart';
@@ -40,16 +41,24 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   TimeOfDay _selectedTime = TimeOfDay.now();
   TransactionType _selectedType = TransactionType.expense;
   bool _isLoading = false;
+  List<Transaction> _history = [];
+  final FocusNode _titleFocusNode = FocusNode();
+
+  /// Built-in ledger categories never feed title suggestions.
+  static final Set<String> _ledgerCategoryIds =
+      Category.ledgerCategories.map((c) => c.id).toSet();
 
   @override
   void initState() {
     super.initState();
     _loadSelectedAccount();
     _loadCategories();
+    _loadHistory();
   }
 
   @override
   void dispose() {
+    _titleFocusNode.dispose();
     _titleController.dispose();
     _amountController.dispose();
     _descriptionController.dispose();
@@ -81,6 +90,23 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     } catch (e) {
       // Handle error
     }
+  }
+
+  Future<void> _loadHistory() async {
+    try {
+      final transactions = await _transactionService.getTransactions();
+      if (mounted) setState(() => _history = transactions);
+    } catch (e) {
+      // No suggestions without history; the field still works as free text.
+    }
+  }
+
+  /// Choosing a suggested title also selects the category it was last used
+  /// with. The amount is left alone.
+  void _applyTitleSuggestion(TitleSuggestion suggestion) {
+    final match = _categories.where((c) => c.id == suggestion.category.id);
+    if (match.isEmpty) return;
+    setState(() => _selectedCategory = match.first);
   }
 
   void _onTransactionTypeChanged(TransactionType type) {
@@ -252,19 +278,58 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      TextFormField(
-                        controller: _titleController,
-                        decoration: const InputDecoration(
-                          labelText: 'Title',
-                          hintText: 'What was it for?',
-                          prefixIcon: Icon(Icons.title),
-                          border: OutlineInputBorder(),
+                      RawAutocomplete<TitleSuggestion>(
+                        textEditingController: _titleController,
+                        focusNode: _titleFocusNode,
+                        displayStringForOption: (s) => s.title,
+                        optionsBuilder: (value) => suggestTitles(
+                          history: _history,
+                          accountId: _selectedAccount?.id ?? '',
+                          query: value.text,
+                          excludedCategoryIds: _ledgerCategoryIds,
                         ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Please enter a title';
-                          }
-                          return null;
+                        onSelected: _applyTitleSuggestion,
+                        fieldViewBuilder:
+                            (context, controller, focusNode, onFieldSubmitted) {
+                          return TextFormField(
+                            controller: controller,
+                            focusNode: focusNode,
+                            decoration: const InputDecoration(
+                              labelText: 'Title',
+                              hintText: 'What was it for?',
+                              prefixIcon: Icon(Icons.title),
+                              border: OutlineInputBorder(),
+                            ),
+                            onFieldSubmitted: (_) => onFieldSubmitted(),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return 'Please enter a title';
+                              }
+                              return null;
+                            },
+                          );
+                        },
+                        optionsViewBuilder: (context, onSelected, options) {
+                          return Align(
+                            alignment: Alignment.topLeft,
+                            child: Material(
+                              elevation: 4,
+                              borderRadius: BorderRadius.circular(8),
+                              child: ListView.builder(
+                                padding: EdgeInsets.zero,
+                                itemCount: options.length,
+                                itemBuilder: (context, index) {
+                                  final s = options.elementAt(index);
+                                  return ListTile(
+                                    dense: true,
+                                    title: Text(s.title),
+                                    subtitle: Text(s.category.name),
+                                    onTap: () => onSelected(s),
+                                  );
+                                },
+                              ),
+                            ),
+                          );
                         },
                       ),
                       const SizedBox(height: 16),

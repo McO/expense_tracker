@@ -12,8 +12,8 @@ Catalog of this bounded context's tasks by status.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 17
+- **Doing:** 0
+- **Done:** 18
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ Catalog of this bounded context's tasks by status.
 
 ### Doing
 <!-- doing-list:start -->
-- **cash-ledger-y6fbc** — Autocomplete the transaction title from history when entering an expense (feature) — `doing/cash-ledger-y6fbc-autocomplete-title-from-history.md`
 <!-- doing-list:end -->
 
 ### Done (most recent first; older entries kept for prior-art search)
 <!-- done-list:start -->
+- **cash-ledger-y6fbc** — Autocomplete the transaction title from history when entering an expense (feature) — `done/cash-ledger-y6fbc-autocomplete-title-from-history.md`
 - **cash-ledger-d55k2** — Record a cash exchange between two accounts of different currencies as two linked transactions, entered as both amounts and kept out of statistics (feature) — `done/cash-ledger-d55k2-record-cash-exchange.md`
 - **cash-ledger-my7ez** — Every amount on screen follows the phone's number format and the currency's decimals (feature) — `done/cash-ledger-my7ez-locale-aware-amount-display.md`
 - **cash-ledger-yc1h3** — Amount input follows the phone's number format and the currency's decimals, tolerating the other separator, symbols and spaces (feature) — `done/cash-ledger-yc1h3-locale-aware-amount-input.md`

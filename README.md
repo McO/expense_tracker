@@ -18,6 +18,8 @@ no Android permissions at all.
   own balance, emoji and colour. Add custom currencies beyond the 15 built-in ones.
 - **Quick entry.** A transaction is a signed amount plus a category. Use **−** for money out and
   **+** for money in.
+- **Title suggestions.** While you type a title, the app offers titles you used before in the same
+  account. Pick one and its last category is filled in too.
 - **Honest statistics.** Top-ups (ATM withdrawals, currency bought) and balance corrections move
   the balance, but they never count as spending or income.
 - **Correct balance.** Enter what is physically in your wallet. The app records the difference as

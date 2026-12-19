@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-19 21:51 -- Task verified and completed: cash-ledger-y6fbc - Autocomplete the transaction title from history when entering an expense
+
+**Type:** Work / Task completion
+**Task:** cash-ledger-y6fbc - Autocomplete the transaction title from history when entering an expense
+**Summary:** Autocomplete the transaction title from earlier titles in the same account, filling its last category
+**Duration:** ~40m
+**Verification:** self-verified: flutter analyze clean, flutter test all passing (145); no verifier agent run
+**Files changed:** 5
+**Tests added:** 10
+**ADRs written:** none
+
+---
+
 ## 2026-12-19 21:49 -- Batch started: [cash-ledger-y6fbc]
 
 **Type:** Work / Batch start
