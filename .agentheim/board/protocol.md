@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-22 17:57 -- Modeling / Dismissed: cash-ledger-r7k2h
+
+**Type:** Modeling / Dismiss
+**Dismissed:**
+- cash-ledger-r7k2h - Autocomplete the expense title from history when entering a new expense (cash-ledger)
+
+---
+
 ## 2026-12-22 11:03 -- Capture / Captured: cash-ledger-r7k2h - Autocomplete the expense title from history when entering a new expense
 
 **Type:** Capture
