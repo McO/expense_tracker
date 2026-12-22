@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (2026-12-22)
+
+### Features
+- Autocomplete the transaction title from earlier titles in the same account, filling its last category (cash-ledger-y6fbc)
+- record a cash exchange as two linked Exchange-category transactions from a new drawer form; both amounts stored, rate shown only, outside statistics; edit/delete as a pair; ADR-0013 (cash-ledger-d55k2)
+
 ## 1.2.1 (2026-11-15)
 
 ### Features
