@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-22 11:03 -- Capture / Captured: cash-ledger-r7k2h - Autocomplete the expense title from history when entering a new expense
+
+**Type:** Capture
+**BC:** cash-ledger
+**Filed to:** backlog
+**Summary:** When entering a new expense, the title should autocomplete based on history information
+
+---
+
 ## 2026-12-19 21:51 -- Task verified and completed: cash-ledger-y6fbc - Autocomplete the transaction title from history when entering an expense
 
 **Type:** Work / Task completion
