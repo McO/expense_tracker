@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-22 18:04 -- Capture / Captured: cash-ledger-nsfpb - Show a small sparkline of daily cash out next to the burn rate on the Statistics screen
+
+**Type:** Capture
+**BC:** cash-ledger
+**Filed to:** backlog
+**Summary:** Small daily cash-out sparkline beside the burn rate on the Statistics screen
+
+---
+
 ## 2026-12-22 18:04 -- Capture / Captured: cash-ledger-ynzz8 - Tap a category in the spending mix to list its transactions for the selected period
 
 **Type:** Capture
