@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-22 18:04 -- Capture / Captured: cash-ledger-ynzz8 - Tap a category in the spending mix to list its transactions for the selected period
+
+**Type:** Capture
+**BC:** cash-ledger
+**Filed to:** backlog
+**Summary:** Tap a spending-mix category to list its transactions for the selected period
+
+---
+
 ## 2026-12-22 18:04 -- Capture / Captured: cash-ledger-mae4v - Full backup and restore of all accounts, transactions, categories and currencies to a file
 
 **Type:** Capture
